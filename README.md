@@ -1,57 +1,59 @@
 # pixel-character-sprites
 
-Skill cho **Claude Code** và **Codex**: biến mô tả hoặc ảnh tham khảo thành sprite sheet pixel art có animation, dùng được trong game.
+**English** · [Tiếng Việt](README.vi.md)
 
-Một image model vẽ nhân vật đè lên các pose card. Skill lo phần còn lại: tạo card và prompt, đổi ảnh thành pixel thật, kiểm tra từng frame, ghép sheet và xuất PNG, Aseprite JSON, Godot `.tres`.
+A skill for **Claude Code** and **Codex** that turns a description or a reference picture into animated pixel-art sprite sheets, ready to use in a game.
 
-- **Góc nhìn:** top-down 4 hướng, isometric 8 hướng, side-view
-- **Nhân vật:** 5 cỡ người, ô từ 32 đến 128 px (nhân vật cao khoảng 24 đến 88 px), và thú bốn chân
-- **Động tác:** idle, walk, run, jump, chém, phép, đỡ, trúng đòn, chết, 6 động tác giao tiếp, turnaround
+An image model draws the character over pose cards. The skill does the rest: it makes the cards and prompts, turns the pictures into real pixels, checks every frame, assembles the sheets, and exports PNG, Aseprite JSON and Godot `.tres`.
 
-> Skill không tự vẽ được. Codex có sẵn công cụ sinh ảnh (gói Free không có). Claude Code không có, nên agent sẽ đưa bạn prompt và ảnh cần đính kèm để tạo ở ứng dụng khác.
+- **Views:** 4-direction top-down, 8-direction isometric, side view
+- **Characters:** 5 human sizes in cells from 32 to 128 px (the character is about 24 to 88 px tall), and four-legged animals
+- **Animations:** idle, walk, run, jump, slash, cast, guard, hurt, death, 6 emotes, and a turnaround
 
-## Cài đặt
+> The skill cannot draw by itself. Codex has a built-in image tool (not on the Free plan). Claude Code has none, so the agent gives you the prompt and the pictures to attach, and you create the image in another app.
 
-Cần Python 3.9 trở lên.
+## Install
+
+You need Python 3.9 or later.
 
 ```bash
 git clone https://github.com/nguyenbinhanltv/pixel-character-craft.git && cd pixel-character-craft
 ```
 
-Lệnh dưới cài cho cả hai agent và tạo môi trường Python riêng có NumPy, Pillow:
+This command installs the skill for both agents and creates a private Python environment with NumPy and Pillow:
 
 ```bash
 scripts/install.sh --deps
 ```
 
-| Muốn | Lệnh |
+| To | Command |
 |---|---|
-| Chỉ Claude Code (`~/.claude/skills/`) | `scripts/install.sh --agent claude` |
-| Chỉ Codex (`~/.agents/skills/`) | `scripts/install.sh --agent codex` |
-| Codex tại `~/.codex/skills/` | `scripts/install.sh --agent codex --codex-home` |
-| Cài vào một dự án (`.claude/skills/` và `.agents/skills/`) | `scripts/install.sh --project ĐƯỜNG_DẪN` |
-| Xem trước, không đổi gì | `scripts/install.sh --dry-run` |
-| Gỡ khỏi tài khoản | `scripts/install.sh --uninstall` |
-| Gỡ khỏi dự án | `scripts/install.sh --project ĐƯỜNG_DẪN --uninstall` |
+| Install for Claude Code only (`~/.claude/skills/`) | `scripts/install.sh --agent claude` |
+| Install for Codex only (`~/.agents/skills/`) | `scripts/install.sh --agent codex` |
+| Install for Codex in `~/.codex/skills/` | `scripts/install.sh --agent codex --codex-home` |
+| Install into one project (`.claude/skills/` and `.agents/skills/`) | `scripts/install.sh --project PATH` |
+| Preview without changing anything | `scripts/install.sh --dry-run` |
+| Remove from your account | `scripts/install.sh --uninstall` |
+| Remove from a project | `scripts/install.sh --project PATH --uninstall` |
 
-Cài cho tài khoản dùng symlink, nên `git pull` là đủ để cập nhật. Cài vào dự án thì chép file; chạy lại lệnh để cập nhật. Script không ghi đè thứ nó không cài.
+An account install uses symlinks, so `git pull` is enough to update it. A project install copies the files; run the command again to update them. The script never overwrites anything that it did not install.
 
-Chỉ cài một nơi: cho tài khoản **hoặc** cho dự án. Nếu có cả hai, Claude Code dùng bản của tài khoản, còn Codex hiện skill hai lần.
+Install in one place only: for your account **or** for a project. With both, Claude Code uses the account copy and Codex lists the skill twice.
 
-Codex vẫn đọc `~/.codex/skills/` nhưng tài liệu hiện chỉ nêu `~/.agents/skills/`. Cũng chỉ dùng một trong hai.
+Codex still reads `~/.codex/skills/`, but its documentation now names only `~/.agents/skills/`. Use one of the two, not both.
 
-## Dùng nhanh
+## Quick start
 
-Mở phiên mới trong thư mục game rồi gọi skill:
+Open a new session in your game's folder and call the skill:
 
-| Agent | Gõ |
+| Agent | Type |
 |---|---|
-| Claude Code | `/pixel-character-sprites tạo hiệp sĩ áo choàng xanh, top-down, có đi bộ và chém kiếm` |
-| Codex | `$pixel-character-sprites tạo hiệp sĩ áo choàng xanh, top-down, có đi bộ và chém kiếm` |
+| Claude Code | `/pixel-character-sprites make a knight with a blue cape, top-down, with a walk and a sword slash` |
+| Codex | `$pixel-character-sprites make a knight with a blue cape, top-down, with a walk and a sword slash` |
 
-Agent hỏi phần còn thiếu, báo số ảnh cần tạo, rồi dừng hai lần để bạn duyệt: thiết kế nhân vật và animation đầu tiên. Kết quả nằm trong `out/` của thư mục job.
+The agent asks for whatever is missing, tells you how many pictures are needed, and stops twice for your approval: at the character design and at the first animation. The results are in `out/` inside the job folder.
 
-### Chạy tay
+### Run it by hand
 
 ```bash
 python3 skills/pixel-character-sprites/scripts/pixelchar.py setup sprites/knight --character "young knight, blue cape" --view topdown4 --profile studio_80 --cycles idle,walk
@@ -61,9 +63,9 @@ python3 skills/pixel-character-sprites/scripts/pixelchar.py setup sprites/knight
 python3 skills/pixel-character-sprites/scripts/pixelchar.py next sprites/knight
 ```
 
-`next` luôn cho biết việc tiếp theo. Xem thêm lệnh bằng `--help`, xem các lựa chọn bằng `list`.
+`next` always tells you what to do next. Use `--help` to see the other commands and `list` to see the options.
 
-## Kiểm tra
+## Tests
 
 ```bash
 tests/run.sh ~/.local/share/pixel-character-sprites/venv/bin/python
@@ -73,20 +75,20 @@ tests/run.sh ~/.local/share/pixel-character-sprites/venv/bin/python
 ~/.local/share/pixel-character-sprites/venv/bin/python tests/dry_run.py
 ```
 
-Lệnh thứ hai chạy trọn ba job mẫu (turnaround và idle, combat, thiếu tham số) với image model giả lập. Nó chứng minh pipeline chạy đúng, không chứng minh chất lượng ảnh của model thật.
+The second command runs three complete sample jobs (turnaround and idle, combat, missing settings) with a simulated image model. It proves that the pipeline works, not how good a real model's pictures are.
 
-## Lỗi thường gặp
+## Common problems
 
-- **Không thấy skill:** mở phiên mới. Trong Codex, thử `/skills`.
-- **Codex hỏi quyền liên tục:** thư mục chưa phải git repo nên Codex chạy ở chế độ chỉ đọc. Chạy `git init`.
-- **Thiếu NumPy hoặc Pillow:** chạy lại `scripts/install.sh --deps` trong terminal của bạn.
+- **The skill does not show up:** open a new session. In Codex, try `/skills`.
+- **Codex keeps asking for permission:** the folder is not a git repository, so Codex runs in read-only mode. Run `git init`.
+- **NumPy or Pillow is missing:** run `scripts/install.sh --deps` again in your own terminal.
 
-## Tài liệu
+## Documentation
 
-- [Phân tích repo gốc](docs/rea-nb3-pixel-character-craft.md)
-- [Kế hoạch rebuild và mapping](docs/rebuild-plan.md)
-- [Skill](skills/pixel-character-sprites/SKILL.md)
+- [Analysis of the original repository](docs/rea-nb3-pixel-character-craft.md)
+- [Rebuild plan and mapping](docs/rebuild-plan.md)
+- [The skill](skills/pixel-character-sprites/SKILL.md)
 
-## Giấy phép
+## License
 
-[MIT](LICENSE). Rig, dữ liệu dáng đi và một phần prompt phát triển từ [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (MIT và CC0); xem [ghi công](skills/pixel-character-sprites/THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). The rig, the gait data and parts of the prompts are developed from [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (MIT and CC0); see the [credits](skills/pixel-character-sprites/THIRD_PARTY_NOTICES.md).

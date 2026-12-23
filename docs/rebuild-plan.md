@@ -1,71 +1,73 @@
-# Kế hoạch rebuild
+# Rebuild plan
 
-## Hiện trạng trước khi sửa
+**English** · [Tiếng Việt](rebuild-plan.vi.md)
 
-Thư mục làm việc `pixel-character-draft` là **thư mục rỗng**: không có file nào và chưa phải git repo. Repo đích trên GitHub, `pixel-character-craft`, cũng trống. Không có gì để giữ, refactor hay di chuyển, nên đây là bản dựng mới. Cột "cũ" trong bảng mapping vì thế là repo tham khảo.
+## Before the rebuild
 
-## Nguyên tắc
+The working folder `pixel-character-draft` was **empty**: it had no files and was not yet a git repository. The target repository on GitHub, `pixel-character-craft`, was empty too. There was nothing to keep, refactor or move, so this is a new build. The "old" column of the mapping is therefore the reference repository.
 
-1. **Một nguồn duy nhất.** Mỗi con số chỉ nằm ở một file JSON trong `assets/`. Test so tài liệu với dữ liệu.
-2. **Một bộ skill cho hai agent.** Cùng một thư mục `skills/pixel-character-sprites/`, không có bản riêng cho từng agent. Khác biệt duy nhất là `agents/openai.yaml`, file mà Claude Code bỏ qua.
-3. **`SKILL.md` mỏng.** Script quyết định bước tiếp theo qua lệnh `next`; agent chỉ đọc reference khi cần.
-4. **Không phụ thuộc nhà cung cấp ảnh.** Skill tạo prompt và card. Ảnh đến từ công cụ của agent hoặc từ người dùng.
-5. **Thà báo lỗi còn hơn trả ảnh hỏng.** Extractor và QC đọc lưới từ file đi kèm card, nên không thể lệch kích thước với card.
+## Principles
 
-## Cấu trúc
+1. **One source of truth.** Every number lives in exactly one JSON file in `assets/`. Tests compare the documentation with the data.
+2. **One skill for both agents.** Both use the same folder, `skills/pixel-character-sprites/`; neither has a version of its own. The only difference is `agents/openai.yaml`, a file that Claude Code ignores.
+3. **A thin `SKILL.md`.** The script decides the next step through the `next` command; the agent reads a reference only when it needs one.
+4. **No tie to an image provider.** The skill makes the prompts and cards. The pictures come from the agent's own tool or from the user.
+5. **Better to report an error than to return a broken picture.** The extractor and the QC read the grid from the file that comes with the card, so their sizes cannot drift away from the card.
+
+## Structure
 
 ```text
 pixel-character-craft/
-├── README.md
+├── README.md                     Vietnamese version: README.vi.md
 ├── LICENSE
-├── docs/                         REA và kế hoạch này
-├── scripts/install.sh            cài, cập nhật, gỡ cho hai agent
+├── docs/                         the REA and this plan; Vietnamese versions: *.vi.md
+├── scripts/install.sh            installs, updates and removes for both agents
 ├── skills/pixel-character-sprites/
-│   ├── SKILL.md                  điểm vào chung
-│   ├── agents/openai.yaml        tên hiển thị trong Codex
-│   ├── assets/                   size, pose, loài, prompt, style mẫu
-│   ├── references/               đọc khi cần
+│   ├── SKILL.md                  shared entry point
+│   ├── agents/openai.yaml        display name in Codex
+│   ├── assets/                   sizes, poses, species, prompts, sample styles
+│   ├── references/               read when needed
 │   └── scripts/
-│       ├── pixelchar.py          lệnh duy nhất agent gọi
-│       └── pxc/                  rig, card, extract, QC, xuất sheet
-└── tests/                        test và dry-run với image model giả lập
+│       ├── pixelchar.py          the only command that the agent calls
+│       └── pxc/                  rig, cards, extraction, QC, sheet export
+└── tests/                        tests and dry runs with a simulated image model
 ```
 
-Tên `pixel-character-sprites` mô tả đúng việc skill làm, vì Codex bản mới mặc định chỉ cho model thấy tên skill.
+The name `pixel-character-sprites` says what the skill does, because recent Codex versions show the model only the skill's name by default.
 
 ## Mapping
 
-| `nb3-pixel-character-craft` | Repo này |
+| `nb3-pixel-character-craft` | This repository |
 |---|---|
-| `SKILL.md` (192 dòng) | `SKILL.md` ngắn, cộng lệnh `next` |
-| `references/prompt-templates.md` | `assets/prompts/*.txt` và `references/troubleshooting.md` |
-| `references/engine-import-guide.md` | `references/engines.md`, cộng file xuất Godot và Aseprite JSON |
+| `SKILL.md` (192 lines) | A short `SKILL.md` plus the `next` command |
+| `references/prompt-templates.md` | `assets/prompts/*.txt` and `references/troubleshooting.md` |
+| `references/engine-import-guide.md` | `references/engines.md` plus Godot and Aseprite JSON export |
 | `tools/build_mannequin_library.py`, `build_side2_mannequins.py` | `pxc/raster.py`, `pxc/human.py`, `assets/profiles.json`, `assets/poses.json` |
 | `tools/build_quad_mannequins.py` | `pxc/quadruped.py`, `assets/species.json` |
-| `tools/extract_nb3_strip.py` (4 đường xử lý) | `pxc/extract.py` (1 đường) |
-| `tools/stabilize_strip.py` | `pxc/qc.py`; bỏ phần dịch khung |
+| `tools/extract_nb3_strip.py` (4 code paths) | `pxc/extract.py` (1 code path) |
+| `tools/stabilize_strip.py` | `pxc/qc.py`; frame shifting is gone |
 | `tools/assemble_sheet.py` | `pxc/sheet.py`, `pxc/job.py` |
-| `mannequins/` (6,8 MB) | `pxc/cards.py` sinh card khi cần |
-| `mannequins/actions/` | Vẽ lại thành dữ liệu pose trong `poses.json` |
-| `starters/` | 8 style trong `assets/starters/`, lấy từ `samples/` |
-| `samples/`, `viewer/` | Bỏ; thay bằng ảnh và GIF trong `preview/` của mỗi job |
-| `studio_64` | `studio_80`: cùng người mẫu, ô rộng hơn để đủ chỗ cho tóc |
-| Không có | combat, turnaround, installer, test |
+| `mannequins/` (6.8 MB) | `pxc/cards.py` makes the cards when they are needed |
+| `mannequins/actions/` | Redrawn as pose data in `poses.json` |
+| `starters/` | 8 styles in `assets/starters/`, taken from `samples/` |
+| `samples/`, `viewer/` | Dropped; each job has pictures and GIFs in `preview/` instead |
+| `studio_64` | `studio_80`: the same mannequin in a larger cell, with room for hair |
+| None | Combat, turnaround, installer, tests |
 
-## Các bước
+## Steps
 
-- [x] Đọc và đo repo gốc, tra chuẩn skill của hai agent
-- [x] Viết lại rig dạng dữ liệu, đối chiếu từng frame với bản gốc
-- [x] Card kèm file mô tả lưới, extractor, QC, xuất sheet
-- [x] Luồng job: `setup`, `next`, `approve`, `redo`, `build`
+- [x] Read and measure the original repository, look up both agents' skill rules
+- [x] Rewrite the rig as data and compare every frame with the original
+- [x] Cards with a grid description file, extractor, QC, sheet export
+- [x] The job flow: `setup`, `next`, `approve`, `redo`, `build`
 - [x] `SKILL.md`, references, installer, README
-- [x] Lint, test, ba dry-run
-- [x] Review chéo bằng nhiều agent, sửa các lỗi được xác nhận
-- [ ] Vẽ thử với image model thật, rồi chỉnh ngưỡng QC
+- [x] Lint, tests, three dry runs
+- [x] Cross-review by several agents, with the confirmed bugs fixed
+- [ ] Draw with a real image model, then tune the QC thresholds
 
-## Chưa kiểm chứng
+## Not verified
 
-- `[UNVERIFIED]` Model thật bám pose card tốt đến đâu, nhất là các pose combat mới.
-- `[UNVERIFIED]` Ngưỡng QC. Chúng được chỉnh trên ảnh giả lập; chỉ phần đọc lưới đã thử với 4 ảnh có sẵn của repo gốc.
-- `[UNVERIFIED]` Skill hiện và chạy trong Claude Code và Codex. Máy này không có CLI của hai agent trên PATH; cấu trúc dựa trên tài liệu chính thức.
-- `[UNVERIFIED]` Import vào Godot, Phaser, Unity. File được sinh theo tài liệu định dạng.
+- `[UNVERIFIED]` How closely real models follow the pose cards, especially the new combat poses.
+- `[UNVERIFIED]` The QC thresholds. They were tuned on simulated pictures; only the grid reading was tried on 4 pictures that ship with the original repository.
+- `[UNVERIFIED]` That the skill shows up and runs in Claude Code and Codex. Neither agent's CLI was on the PATH of the build machine; the structure follows the official documentation.
+- `[UNVERIFIED]` Import into Godot, Phaser and Unity. The files are written from the format documentation.

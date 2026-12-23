@@ -88,6 +88,27 @@ class Markdown(unittest.TestCase):
                 found += 1
         self.assertGreaterEqual(found, 3)
 
+    def test_english_is_the_default_and_translations_keep_up(self):
+        """NAME.md is English and NAME.vi.md is Vietnamese, with the same headings, lists, tables and commands."""
+        switch = r"^\*\*English\*\* · \[Tiếng Việt\]\((\S+)\)$|^\[English\]\((\S+)\) · \*\*Tiếng Việt\*\*$"
+        translated = [p for p in DOCS if p.name.endswith(".vi.md")]
+        self.assertEqual(len(translated), 3)
+        for path in set(DOCS) - set(translated):
+            text = re.sub(switch, "", path.read_text(encoding="utf-8"), flags=re.M)
+            self.assertNotRegex(text, r"[ăđơưĂĐƠƯạ-ỹẠ-Ỹ]", path.name)
+
+        def outline(text):
+            lines = re.sub(r"```.*?```", "", text, flags=re.S).splitlines()
+            shape = [re.match(r"#+ |\d+\. |- (\[.\])?|\|", x) for x in lines]
+            return [m.group() for m in shape if m], re.findall(r"```bash\n(.*?)```", text, re.S)
+
+        for path in translated:
+            default = path.with_name(path.name.replace(".vi.md", ".md"))
+            ours, theirs = (p.read_text(encoding="utf-8") for p in (default, path))
+            self.assertEqual(re.search(switch, ours, re.M).group(1), path.name)
+            self.assertEqual(re.search(switch, theirs, re.M).group(2), default.name)
+            self.assertEqual(outline(ours), outline(theirs), path.name)
+
     def test_references_match_the_data(self):
         text = (SKILL / "references" / "options.md").read_text(encoding="utf-8")
         spec = library.load("profiles.json")
