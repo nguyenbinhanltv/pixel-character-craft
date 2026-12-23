@@ -1,0 +1,14 @@
+Redraw all {count} grey mannequins on the pose card as the character from image 1. This is one game animation: {label}.
+
+Images, in order:
+{images}
+
+Layout: {cols} column(s) x {rows} row(s), read left to right, then top to bottom. Keep every figure in its own slot at the mannequin's exact position and size, with clear background between figures. Output aspect ratio {aspect}.
+Poses: follow each mannequin's limbs, lean and foot height exactly. {change}
+{sequence}
+Facing: {facing}
+Same character in every frame: identical face, hair, outfit, colours and proportions as image 1. If the text below and image 1 disagree, follow image 1. Hair tips and loose cloth may trail the motion by a block or two.
+Character: {character}
+Face: {face}
+{extras}
+{rules}

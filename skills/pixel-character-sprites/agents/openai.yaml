@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Character Sprites"
+  short_description: "Pixel-art character sprite sheets with checked animation frames"
+  default_prompt: "Use $pixel-character-sprites to make a walking character for my top-down game."

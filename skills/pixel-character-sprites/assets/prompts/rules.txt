@@ -1,0 +1,6 @@
+Rules:
+- Background: one flat {key_name} colour, RGB({key_rgb}), edge to edge and in every gap between limbs. No floor, shadow, gradient, scenery, border, grid lines or text.
+- Real pixel art: every art pixel is one flat square block on the pose card's grid of {gw} x {gh} blocks. No blur, no anti-aliasing, no detail finer than one block.
+- A closed outline one block wide in a dark colour, two to four flat shades per material, light from the top left.
+- The pose card's greys are guides, never paint: light grey marks the character's right limbs, dark grey the left limbs, mid grey the {mid_parts}. Use the character's own colours.
+- Do not use the background colour or close neighbours of it anywhere on the character.

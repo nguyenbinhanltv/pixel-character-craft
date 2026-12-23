@@ -1,0 +1,665 @@
+{
+  "cycles": {
+    "turnaround": {
+      "group": "design",
+      "fps": 2,
+      "loop": true,
+      "gait": "idle",
+      "frames": 1,
+      "label": "one neutral standing pose per direction"
+    },
+    "idle": {"group": "locomotion", "fps": 6, "loop": true, "gait": "idle", "frames": 8, "label": "breathing idle"},
+    "walk": {"group": "locomotion", "fps": 9, "loop": true, "gait": "walk", "frames": 8, "label": "walk cycle"},
+    "run": {"group": "locomotion", "fps": 12, "loop": true, "gait": "run", "frames": 8, "label": "run cycle"},
+    "jump": {
+      "group": "locomotion",
+      "fps": 8,
+      "loop": false,
+      "wide": true,
+      "label": "jump: crouch, launch, rise, apex, fall, land",
+      "keys": [
+        {
+          "bob": -0.3,
+          "lean": 16,
+          "legs": [{"fwd": -0.12}, {"fwd": 0.12}],
+          "arms": [{"swing": -35, "elbow": 25}, {"swing": -35, "elbow": 25}]
+        },
+        {
+          "bob": 0.02,
+          "lean": 4,
+          "rise": 0.22,
+          "legs": [{"fwd": -0.18, "lift": 0.12, "toe": -30}, {"fwd": 0.02, "lift": 0.1, "toe": -30}],
+          "arms": [{"swing": 120, "elbow": 25, "out": 8}, {"swing": 120, "elbow": 25, "out": 8}]
+        },
+        {
+          "lean": 2,
+          "rise": 0.62,
+          "legs": [{"fwd": -0.3, "lift": 0.3, "toe": -35}, {"fwd": 0.18, "lift": 0.22, "toe": -20}],
+          "arms": [{"swing": 140, "elbow": 20, "out": 12}, {"swing": 140, "elbow": 20, "out": 12}]
+        },
+        {
+          "lean": 4,
+          "rise": 0.82,
+          "legs": [{"fwd": -0.18, "lift": 0.42, "toe": -25}, {"fwd": 0.28, "lift": 0.4, "toe": -10}],
+          "arms": [{"swing": 95, "elbow": 30, "out": 28}, {"swing": 95, "elbow": 30, "out": 28}]
+        },
+        {
+          "lean": 0,
+          "rise": 0.42,
+          "legs": [{"fwd": -0.14, "lift": 0.1, "toe": -25}, {"fwd": 0.14, "lift": 0.06, "toe": -12}],
+          "arms": [{"swing": 125, "elbow": 15, "out": 30}, {"swing": 125, "elbow": 15, "out": 30}]
+        },
+        {
+          "bob": -0.34,
+          "lean": 18,
+          "legs": [{"fwd": -0.14}, {"fwd": 0.18}],
+          "arms": [{"swing": 20, "elbow": 30, "out": 18}, {"swing": 20, "elbow": 30, "out": 18}]
+        }
+      ]
+    },
+    "attack_slash": {
+      "group": "combat",
+      "fps": 12,
+      "loop": false,
+      "wide": true,
+      "hit_frame": 3,
+      "label": "right-hand overhead slash: ready, wind-up, swing, impact, follow-through, recover",
+      "keys": [
+        {
+          "bob": -0.06,
+          "lean": 2,
+          "twist": 8,
+          "weapon": {"aim": 165},
+          "legs": [{"fwd": -0.28}, {"fwd": 0.26}],
+          "arms": [{"swing": 15, "elbow": 85}, {"swing": 25, "elbow": 60}]
+        },
+        {
+          "bob": -0.04,
+          "lean": -8,
+          "twist": 26,
+          "weapon": {"aim": 235},
+          "legs": [{"fwd": -0.36}, {"fwd": 0.22}],
+          "arms": [{"swing": 150, "elbow": 55, "out": 10}, {"swing": 45, "elbow": 50}]
+        },
+        {
+          "bob": 0,
+          "lean": 6,
+          "twist": 4,
+          "weapon": {"aim": 170},
+          "legs": [{"fwd": 0.05, "lift": 0.14, "toe": -10}, {"fwd": 0.08}],
+          "arms": [{"swing": 135, "elbow": 20, "out": 8}, {"swing": 10, "elbow": 40}]
+        },
+        {
+          "bob": -0.14,
+          "lean": 16,
+          "twist": -22,
+          "weapon": {"aim": 95},
+          "legs": [{"fwd": 0.5}, {"fwd": -0.36, "toe": -20}],
+          "arms": [{"swing": 72, "elbow": 10, "out": 15}, {"swing": -25, "elbow": 30}]
+        },
+        {
+          "bob": -0.18,
+          "lean": 20,
+          "twist": -32,
+          "weapon": {"aim": 48, "out": -25},
+          "legs": [{"fwd": 0.52}, {"fwd": -0.4, "toe": -24}],
+          "arms": [{"swing": 28, "elbow": 12, "in": 18}, {"swing": -35, "elbow": 30}]
+        },
+        {
+          "bob": -0.08,
+          "lean": 8,
+          "twist": -8,
+          "weapon": {"aim": 120},
+          "legs": [{"fwd": 0.24}, {"fwd": -0.2}],
+          "arms": [{"swing": 18, "elbow": 55}, {"swing": 5, "elbow": 45}]
+        }
+      ]
+    },
+    "cast": {
+      "group": "combat",
+      "fps": 10,
+      "loop": false,
+      "wide": true,
+      "hit_frame": 3,
+      "label": "two-hand spell: gather, charge, raise, release, hold, recover",
+      "keys": [
+        {
+          "lean": 2,
+          "weapon": {"aim": 180},
+          "legs": [{"fwd": -0.16}, {"fwd": 0.16}],
+          "arms": [{"swing": 25, "elbow": 90, "in": 28}, {"swing": 25, "elbow": 90, "in": 28}]
+        },
+        {
+          "bob": -0.12,
+          "lean": 8,
+          "weapon": {"aim": 180},
+          "legs": [{"fwd": -0.2}, {"fwd": 0.2}],
+          "arms": [{"swing": 12, "elbow": 115, "in": 34}, {"swing": 12, "elbow": 115, "in": 34}]
+        },
+        {
+          "bob": 0.04,
+          "lean": -6,
+          "weapon": {"aim": 180},
+          "legs": [{"fwd": -0.18}, {"fwd": 0.18}],
+          "arms": [{"swing": 140, "elbow": 25, "out": 14}, {"swing": 140, "elbow": 25, "out": 14}]
+        },
+        {
+          "bob": -0.1,
+          "lean": 12,
+          "weapon": {"aim": 180},
+          "legs": [{"fwd": -0.34, "toe": -16}, {"fwd": 0.34}],
+          "arms": [{"swing": 82, "elbow": 6}, {"swing": 82, "elbow": 6}]
+        },
+        {
+          "bob": -0.12,
+          "lean": 10,
+          "weapon": {"aim": 180},
+          "legs": [{"fwd": -0.34, "toe": -16}, {"fwd": 0.34}],
+          "arms": [{"swing": 78, "elbow": 12, "out": 6}, {"swing": 78, "elbow": 12, "out": 6}]
+        },
+        {
+          "bob": -0.04,
+          "lean": 4,
+          "weapon": {"aim": 180},
+          "legs": [{"fwd": -0.16}, {"fwd": 0.16}],
+          "arms": [{"swing": 30, "elbow": 45}, {"swing": 30, "elbow": 45}]
+        }
+      ]
+    },
+    "guard": {
+      "group": "combat",
+      "fps": 8,
+      "loop": false,
+      "wide": true,
+      "label": "block with the weapon: raise guard, brace, absorb a hit, reset",
+      "keys": [
+        {
+          "bob": -0.06,
+          "lean": 4,
+          "weapon": {"aim": 165},
+          "legs": [{"fwd": -0.26}, {"fwd": 0.24}],
+          "arms": [{"swing": 30, "elbow": 75}, {"swing": 40, "elbow": 75}]
+        },
+        {
+          "bob": -0.16,
+          "lean": 6,
+          "weapon": {"aim": 180, "out": -20},
+          "legs": [{"fwd": -0.32}, {"fwd": 0.28}],
+          "arms": [{"swing": 62, "elbow": 80, "in": 30}, {"swing": 66, "elbow": 78, "in": 30}]
+        },
+        {
+          "bob": -0.18,
+          "lean": -6,
+          "slide": -0.1,
+          "weapon": {"aim": 180, "out": -20},
+          "legs": [{"fwd": -0.4}, {"fwd": 0.2}],
+          "arms": [{"swing": 58, "elbow": 98, "in": 30}, {"swing": 62, "elbow": 96, "in": 30}]
+        },
+        {
+          "bob": -0.08,
+          "lean": 4,
+          "weapon": {"aim": 165},
+          "legs": [{"fwd": -0.28}, {"fwd": 0.26}],
+          "arms": [{"swing": 40, "elbow": 75}, {"swing": 50, "elbow": 75}]
+        }
+      ]
+    },
+    "hurt": {
+      "group": "combat",
+      "fps": 10,
+      "loop": false,
+      "wide": true,
+      "label": "hit reaction: impact, recoil, stagger, recover",
+      "keys": [
+        {
+          "bob": -0.04,
+          "lean": -12,
+          "head_lean": -20,
+          "weapon": {"aim": 120},
+          "legs": [{"fwd": -0.18}, {"fwd": 0.2}],
+          "arms": [{"swing": 35, "elbow": 35, "out": 30}, {"swing": 40, "elbow": 35, "out": 30}]
+        },
+        {
+          "bob": -0.12,
+          "lean": -20,
+          "head_lean": -26,
+          "slide": -0.12,
+          "weapon": {"aim": 130},
+          "legs": [{"fwd": -0.42}, {"fwd": 0.14, "lift": 0.08, "toe": 15}],
+          "arms": [{"swing": 60, "elbow": 30, "out": 40}, {"swing": 65, "elbow": 30, "out": 40}]
+        },
+        {
+          "bob": -0.18,
+          "lean": 8,
+          "head_lean": 16,
+          "slide": -0.12,
+          "weapon": {"aim": 70},
+          "legs": [{"fwd": -0.4}, {"fwd": 0.06}],
+          "arms": [{"swing": 25, "elbow": 50, "out": 18}, {"swing": 30, "elbow": 55, "out": 18}]
+        },
+        {
+          "bob": -0.06,
+          "lean": 6,
+          "head_lean": 6,
+          "weapon": {"aim": 110},
+          "legs": [{"fwd": -0.2}, {"fwd": 0.14}],
+          "arms": [{"swing": 10, "elbow": 40}, {"swing": 14, "elbow": 40}]
+        }
+      ]
+    },
+    "death": {
+      "group": "combat",
+      "fps": 8,
+      "loop": false,
+      "wide": true,
+      "label": "defeat: hit, stagger, buckle, fall back, land, lie still",
+      "keys": [
+        {
+          "bob": -0.04,
+          "lean": -12,
+          "head_lean": -20,
+          "legs": [{"fwd": -0.18}, {"fwd": 0.2}],
+          "arms": [{"swing": 35, "elbow": 35, "out": 30}, {"swing": 40, "elbow": 35, "out": 30}]
+        },
+        {
+          "bob": -0.2,
+          "lean": -16,
+          "head_lean": -10,
+          "slide": 0.05,
+          "legs": [{"fwd": -0.3}, {"fwd": 0.16}],
+          "arms": [{"swing": 20, "elbow": 30, "out": 25}, {"swing": 25, "elbow": 30, "out": 25}]
+        },
+        {
+          "bob": -0.42,
+          "lean": -18,
+          "head_lean": -8,
+          "pitch": -18,
+          "slide": 0.25,
+          "legs": [{"fwd": 0.1}, {"fwd": 0.26}],
+          "arms": [{"swing": 50, "elbow": 25, "out": 30}, {"swing": 55, "elbow": 25, "out": 30}]
+        },
+        {
+          "bob": -0.3,
+          "lean": -8,
+          "head_lean": -4,
+          "pitch": -55,
+          "rise": 0.1,
+          "slide": 0.6,
+          "legs": [{"fwd": 0.16}, {"fwd": 0.3}],
+          "arms": [{"swing": 80, "elbow": 20, "out": 30}, {"swing": 85, "elbow": 20, "out": 30}]
+        },
+        {
+          "bob": -0.06,
+          "lean": 0,
+          "head_lean": 0,
+          "lying": true,
+          "slide": 0.9,
+          "legs": [{"fwd": 0.06}, {"fwd": 0.16}],
+          "arms": [{"swing": 30, "elbow": 15, "out": 50}, {"swing": 35, "elbow": 15, "out": 50}]
+        },
+        {
+          "bob": 0,
+          "lean": 0,
+          "head_lean": 0,
+          "lying": true,
+          "slide": 0.92,
+          "legs": [{"fwd": 0}, {"fwd": 0.06}],
+          "arms": [{"swing": 8, "elbow": 8, "out": 45}, {"swing": 10, "elbow": 8, "out": 45}]
+        }
+      ]
+    },
+    "talk": {
+      "group": "emote",
+      "fps": 5,
+      "loop": true,
+      "label": "conversation with one gesturing hand",
+      "keys": [
+        {
+          "lean": 1,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 22, "elbow": 75}, {"swing": 4, "elbow": 18}]
+        },
+        {
+          "bob": 0.02,
+          "lean": 2,
+          "head_lean": 4,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 38, "elbow": 88, "out": 8}, {"swing": 5, "elbow": 18}]
+        },
+        {
+          "bob": 0.03,
+          "lean": 3,
+          "head_lean": 6,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 46, "elbow": 70, "out": 16}, {"swing": 6, "elbow": 20}]
+        },
+        {
+          "bob": 0.01,
+          "lean": 2,
+          "head_lean": 2,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 32, "elbow": 82, "out": 6}, {"swing": 5, "elbow": 18}]
+        }
+      ]
+    },
+    "wave": {
+      "group": "emote",
+      "fps": 6,
+      "loop": true,
+      "label": "friendly wave with the right hand",
+      "keys": [
+        {
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 140, "elbow": 30, "out": 46, "in": 44}, {"swing": 4, "elbow": 18}]
+        },
+        {
+          "bob": 0.02,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 140, "elbow": 30, "out": 46, "in": 18}, {"swing": 4, "elbow": 18}]
+        },
+        {
+          "bob": 0.03,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 140, "elbow": 30, "out": 46, "in": -10}, {"swing": 4, "elbow": 18}]
+        },
+        {
+          "bob": 0.02,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 140, "elbow": 30, "out": 46, "in": 18}, {"swing": 4, "elbow": 18}]
+        }
+      ]
+    },
+    "bow": {
+      "group": "emote",
+      "fps": 5,
+      "loop": false,
+      "wide": true,
+      "label": "respectful bow",
+      "keys": [
+        {"legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": 6, "elbow": 16}, {"swing": 6, "elbow": 16}]},
+        {
+          "lean": 20,
+          "head_lean": 26,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 4, "elbow": 30, "in": 20}, {"swing": 4, "elbow": 30, "in": 20}]
+        },
+        {
+          "lean": 38,
+          "head_lean": 46,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 6, "elbow": 38, "in": 26}, {"swing": 6, "elbow": 38, "in": 26}]
+        },
+        {
+          "lean": 18,
+          "head_lean": 22,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 4, "elbow": 30, "in": 20}, {"swing": 4, "elbow": 30, "in": 20}]
+        }
+      ]
+    },
+    "cheer": {
+      "group": "emote",
+      "fps": 7,
+      "loop": true,
+      "wide": true,
+      "label": "both arms up, small hop",
+      "keys": [
+        {
+          "bob": -0.12,
+          "lean": 4,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 30, "elbow": 80, "out": 10}, {"swing": 30, "elbow": 80, "out": 10}]
+        },
+        {
+          "bob": 0.03,
+          "lean": 0,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 150, "elbow": 20, "out": 18}, {"swing": 150, "elbow": 20, "out": 18}]
+        },
+        {
+          "rise": 0.22,
+          "legs": [{"fwd": -0.08, "lift": 0.1, "toe": -20}, {"fwd": 0.08, "lift": 0.08, "toe": -20}],
+          "arms": [{"swing": 165, "elbow": 10, "out": 22}, {"swing": 165, "elbow": 10, "out": 22}]
+        },
+        {
+          "bob": -0.05,
+          "lean": 2,
+          "legs": [{"fwd": -0.1}, {"fwd": 0.1}],
+          "arms": [{"swing": 140, "elbow": 35, "out": 18}, {"swing": 140, "elbow": 35, "out": 18}]
+        }
+      ]
+    },
+    "sit": {
+      "group": "emote",
+      "fps": 4,
+      "loop": true,
+      "label": "seated on a chair-height seat, breathing (no furniture drawn)",
+      "keys": [
+        {
+          "bob": -0.6,
+          "lean": 0,
+          "slide": -0.3,
+          "legs": [{"fwd": 0.66, "side": 0.06}, {"fwd": 0.66, "side": 0.06}],
+          "arms": [{"swing": 28, "elbow": 48, "in": 12}, {"swing": 28, "elbow": 48, "in": 12}]
+        },
+        {
+          "bob": -0.585,
+          "lean": 1,
+          "slide": -0.3,
+          "legs": [{"fwd": 0.66, "side": 0.06}, {"fwd": 0.66, "side": 0.06}],
+          "arms": [{"swing": 28, "elbow": 48, "in": 12}, {"swing": 28, "elbow": 48, "in": 12}]
+        },
+        {
+          "bob": -0.57,
+          "lean": 2,
+          "slide": -0.3,
+          "legs": [{"fwd": 0.66, "side": 0.06}, {"fwd": 0.66, "side": 0.06}],
+          "arms": [{"swing": 28, "elbow": 48, "in": 12}, {"swing": 28, "elbow": 48, "in": 12}]
+        },
+        {
+          "bob": -0.585,
+          "lean": 1,
+          "slide": -0.3,
+          "legs": [{"fwd": 0.66, "side": 0.06}, {"fwd": 0.66, "side": 0.06}],
+          "arms": [{"swing": 28, "elbow": 48, "in": 12}, {"swing": 28, "elbow": 48, "in": 12}]
+        }
+      ]
+    },
+    "sleep": {
+      "group": "emote",
+      "fps": 3,
+      "loop": true,
+      "wide": true,
+      "label": "lying on the back, breathing (no bed drawn)",
+      "keys": [
+        {
+          "lean": 0,
+          "head_lean": 0,
+          "lying": true,
+          "slide": 0.92,
+          "legs": [{"fwd": 0.02}, {"fwd": 0.05}],
+          "arms": [{"swing": 12, "elbow": 20, "out": 10}, {"swing": 12, "elbow": 20, "out": 10}]
+        },
+        {
+          "lean": 0,
+          "head_lean": 0,
+          "lying": true,
+          "slide": 0.92,
+          "legs": [{"fwd": 0.02}, {"fwd": 0.05}],
+          "arms": [{"swing": 16, "elbow": 20, "out": 10}, {"swing": 16, "elbow": 20, "out": 10}]
+        },
+        {
+          "lean": 0,
+          "head_lean": 0,
+          "lying": true,
+          "slide": 0.92,
+          "legs": [{"fwd": 0.02}, {"fwd": 0.05}],
+          "arms": [{"swing": 20, "elbow": 20, "out": 10}, {"swing": 20, "elbow": 20, "out": 10}]
+        },
+        {
+          "lean": 0,
+          "head_lean": 0,
+          "lying": true,
+          "slide": 0.92,
+          "legs": [{"fwd": 0.02}, {"fwd": 0.05}],
+          "arms": [{"swing": 16, "elbow": 20, "out": 10}, {"swing": 16, "elbow": 20, "out": 10}]
+        }
+      ]
+    }
+  },
+  "overrides": {
+    "side_chibi_64": {
+      "cheer": {
+        "keys": [
+          {"bob": -0.12, "lean": 4, "legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": 30, "elbow": 60}, {"swing": 30, "elbow": 60}]},
+          {"bob": -0.02, "legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": 88, "elbow": 6}, {"swing": 104, "elbow": 6}]},
+          {
+            "rise": 0.22,
+            "legs": [{"fwd": -0.08, "lift": 0.1, "toe": -20}, {"fwd": 0.08, "lift": 0.08, "toe": -20}],
+            "arms": [{"swing": 98, "elbow": 6}, {"swing": 114, "elbow": 6}]
+          },
+          {"bob": -0.05, "lean": 2, "legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": 76, "elbow": 14}, {"swing": 92, "elbow": 14}]}
+        ]
+      },
+      "wave": {
+        "label": "friendly wave with the front hand",
+        "keys": [
+          {"legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": -5, "elbow": 14}, {"swing": 112, "elbow": 12}]},
+          {"bob": -0.02, "legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": -5, "elbow": 14}, {"swing": 98, "elbow": 6}]},
+          {"bob": -0.03, "legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": -5, "elbow": 14}, {"swing": 80, "elbow": 4}]},
+          {"bob": -0.02, "legs": [{"fwd": -0.1}, {"fwd": 0.1}], "arms": [{"swing": -5, "elbow": 14}, {"swing": 98, "elbow": 6}]}
+        ]
+      },
+      "turnaround": {"frames": 1, "keys": [{"px": true, "bob": 0, "lean": 0, "head_lean": 0, "stance": "inline", "legs": [{"fwd": -1.5, "lift": 0, "toe": 0}, {"fwd": 1.8, "lift": 0, "toe": 0}], "arms": [{"swing": -28, "elbow": 12}, {"swing": 28, "elbow": 12}]}]},
+      "idle": {
+        "fps": 5,
+        "loop": true,
+        "frames": 4,
+        "keys": [
+          {
+            "px": true,
+            "bob": 0,
+            "lean": 0,
+            "head_lean": 0,
+            "stance": "inline",
+            "legs": [{"fwd": -1.5, "lift": 0, "toe": 0}, {"fwd": 1.8, "lift": 0, "toe": 0}],
+            "arms": [{"swing": -28, "elbow": 12}, {"swing": 28, "elbow": 12}]
+          },
+          {
+            "px": true,
+            "bob": -0.4,
+            "lean": 0,
+            "head_lean": 0,
+            "stance": "inline",
+            "legs": [{"fwd": -1.5, "lift": 0, "toe": 0}, {"fwd": 1.8, "lift": 0, "toe": 0}],
+            "arms": [{"swing": -30, "elbow": 12}, {"swing": 30, "elbow": 12}]
+          },
+          {
+            "px": true,
+            "bob": -0.9,
+            "lean": 0,
+            "head_lean": 0,
+            "stance": "inline",
+            "legs": [{"fwd": -1.5, "lift": 0, "toe": 0}, {"fwd": 1.8, "lift": 0, "toe": 0}],
+            "arms": [{"swing": -32, "elbow": 12}, {"swing": 32, "elbow": 12}]
+          },
+          {
+            "px": true,
+            "bob": -0.4,
+            "lean": 0,
+            "head_lean": 0,
+            "stance": "inline",
+            "legs": [{"fwd": -1.5, "lift": 0, "toe": 0}, {"fwd": 1.8, "lift": 0, "toe": 0}],
+            "arms": [{"swing": -30, "elbow": 12}, {"swing": 30, "elbow": 12}]
+          }
+        ]
+      },
+      "walk": {
+        "fps": 5.5,
+        "loop": true,
+        "frames": 4,
+        "keys": [
+          {
+            "px": true,
+            "bob": 0.8,
+            "lean": 1.5,
+            "head_lean": 0.225,
+            "stance": "inline",
+            "legs": [{"fwd": -2.2, "lift": 0, "toe": 0}, {"fwd": 2.4, "lift": 3.2, "toe": -22}],
+            "arms": [{"swing": -36, "elbow": 10}, {"swing": 44, "elbow": 20}]
+          },
+          {
+            "px": true,
+            "bob": -0.3,
+            "lean": 2.5,
+            "head_lean": 0.375,
+            "stance": "inline",
+            "legs": [{"fwd": -6.4, "lift": 2.2, "toe": -32}, {"fwd": 6, "lift": 0, "toe": 2}],
+            "arms": [{"swing": 20, "elbow": 34}, {"swing": -16, "elbow": 10}]
+          },
+          {
+            "px": true,
+            "bob": 0.8,
+            "lean": 1.5,
+            "head_lean": 0.225,
+            "stance": "inline",
+            "legs": [{"fwd": 1, "lift": 1.6, "toe": -10}, {"fwd": -1.2, "lift": 0, "toe": 0}],
+            "arms": [{"swing": -36, "elbow": 10}, {"swing": 44, "elbow": 20}]
+          },
+          {
+            "px": true,
+            "bob": -0.3,
+            "lean": 3.5,
+            "head_lean": 0.525,
+            "stance": "inline",
+            "legs": [{"fwd": 5.8, "lift": 0, "toe": 2}, {"fwd": -6.8, "lift": 3.8, "toe": -44}],
+            "arms": [{"swing": -58, "elbow": 12}, {"swing": 66, "elbow": 42}]
+          }
+        ]
+      },
+      "run": {
+        "fps": 8,
+        "loop": true,
+        "frames": 4,
+        "keys": [
+          {
+            "px": true,
+            "bob": -1,
+            "lean": 8,
+            "head_lean": 1.2,
+            "stance": "inline",
+            "legs": [{"fwd": -7.4, "lift": 4.2, "toe": -46}, {"fwd": 6.8, "lift": 0, "toe": 6}],
+            "arms": [{"swing": 58, "elbow": 44}, {"swing": -54, "elbow": 18}]
+          },
+          {
+            "px": true,
+            "bob": 0.8,
+            "lean": 7,
+            "head_lean": 1.05,
+            "stance": "inline",
+            "legs": [{"fwd": -1.2, "lift": 3.2, "toe": -22}, {"fwd": 1.8, "lift": 1.5, "toe": -12}],
+            "arms": [{"swing": -12, "elbow": 28}, {"swing": 16, "elbow": 28}]
+          },
+          {
+            "px": true,
+            "bob": -1,
+            "lean": 8,
+            "head_lean": 1.2,
+            "stance": "inline",
+            "legs": [{"fwd": 6.8, "lift": 0, "toe": 6}, {"fwd": -7.4, "lift": 4.2, "toe": -46}],
+            "arms": [{"swing": -56, "elbow": 18}, {"swing": 64, "elbow": 46}]
+          },
+          {
+            "px": true,
+            "bob": 0.8,
+            "lean": 7,
+            "head_lean": 1.05,
+            "stance": "inline",
+            "legs": [{"fwd": 1.8, "lift": 1.5, "toe": -12}, {"fwd": -1.2, "lift": 3.2, "toe": -22}],
+            "arms": [{"swing": 16, "elbow": 28}, {"swing": -12, "elbow": 28}]
+          }
+        ]
+      }
+    }
+  }
+}

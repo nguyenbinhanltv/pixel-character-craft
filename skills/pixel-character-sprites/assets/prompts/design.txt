@@ -1,0 +1,12 @@
+Draw one full-body pixel-art game character, alone, on a flat background.
+
+Images, in order:
+{images}
+
+Character: {character}
+Style: {style}
+Face: {face}
+Pose and size: match the grey mannequin on the pose card. Same stance, same facing, feet on the same spot, about {height} blocks from head to feet. Facing: {facing}
+Hair, headwear, tails and loose clothing may extend past the mannequin's outline.
+{extras}
+{rules}
