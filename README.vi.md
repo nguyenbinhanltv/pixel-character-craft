@@ -91,4 +91,12 @@ Lệnh thứ hai chạy trọn ba job mẫu (turnaround và idle, combat, thiế
 
 ## Giấy phép
 
-[MIT](LICENSE). Rig, dữ liệu dáng đi và một phần prompt phát triển từ [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (MIT và CC0); xem [ghi công](skills/pixel-character-sprites/THIRD_PARTY_NOTICES.md).
+Phát hành theo [giấy phép MIT](LICENSE) bởi [nguyenbinhanltv](https://github.com/nguyenbinhanltv). Bạn được dùng, sửa, chia sẻ và bán, kể cả trong dự án thương mại, miễn là giữ lại dòng bản quyền và nội dung giấy phép. Không kèm bảo hành nào.
+
+| Phần | Giấy phép | Bản quyền |
+|---|---|---|
+| Code, dữ liệu và tài liệu của repo này | MIT | 2026 nguyenbinhanltv và người đóng góp |
+| Rig, dữ liệu dáng đi và một phần prompt, phát triển từ [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) | MIT | 2026 nb3-pixel-character-craft contributors |
+| Nhân vật mẫu trong `assets/starters/` và ảnh dùng để test, lấy từ cùng dự án | CC0 1.0 | Không (phạm vi công cộng) |
+
+Giấy phép áp dụng cho repo này, không áp dụng cho ảnh bạn tạo bằng nó. Với ảnh đó, hãy xem điều khoản của image model bạn dùng. Nguồn gốc từng phần nằm trong [ghi công bên thứ ba](skills/pixel-character-sprites/THIRD_PARTY_NOTICES.md).

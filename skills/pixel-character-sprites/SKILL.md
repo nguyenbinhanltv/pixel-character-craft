@@ -3,6 +3,7 @@ name: pixel-character-sprites
 description: Create pixel-art game character sprite sheets from an idea or a reference picture. Use for walk, run, idle, attack, hurt, death, cast and emote animations, 8-direction isometric, 4-direction top-down and side-view characters, turnarounds, and four-legged pets, exported as PNG with Aseprite JSON and Godot SpriteFrames. Builds pose cards and prompts for an image model, then extracts true pixels, checks every frame and assembles the sheet. Do not use for tilesets, UI icons, scenery, portraits, 3D models or editing an existing finished sheet.
 license: MIT
 metadata:
+  author: nguyenbinhanltv
   version: "1.0.0"
   short-description: Pixel-art character sprite sheets with checked animation frames
 ---
