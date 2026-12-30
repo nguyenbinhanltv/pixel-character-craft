@@ -54,7 +54,8 @@ class SkillFile(unittest.TestCase):
         self.assertEqual([p for p in ROOT.rglob("plugin.json")], [])
 
     def test_licence_ships_with_the_skill(self):
-        self.assertEqual((ROOT / "LICENSE").read_text(), (SKILL / "LICENSE").read_text())
+        for name in ("LICENSE", "NOTICE"):
+            self.assertEqual((ROOT / name).read_text(), (SKILL / name).read_text())
         self.assertIn("nb3-pixel-character-craft contributors", (SKILL / "THIRD_PARTY_NOTICES.md").read_text())
 
 

@@ -91,11 +91,11 @@ The second command runs three complete sample jobs (turnaround and idle, combat,
 
 ## License
 
-Released under the [MIT License](LICENSE) by [nguyenbinhanltv](https://github.com/nguyenbinhanltv). You may use, change, share and sell it, in commercial projects too, as long as you keep the copyright and license text. It comes without any warranty.
+Released under the [Apache License 2.0](LICENSE) by [nguyenbinhanltv](https://github.com/nguyenbinhanltv). You may use, change, share and sell it, in commercial projects too, as long as you keep the license text and the [NOTICE](NOTICE) and say which files you changed. It comes without any warranty.
 
 | Part | License | Copyright |
 |---|---|---|
-| Code, data and documentation of this repository | MIT | 2026 nguyenbinhanltv and contributors |
+| Code, data and documentation of this repository | Apache 2.0 | 2026 nguyenbinhanltv and contributors |
 | The rig, the gait data and parts of the prompts, developed from [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) | MIT | 2026 nb3-pixel-character-craft contributors |
 | Sample characters in `assets/starters/` and the test picture, from the same project | CC0 1.0 | None (public domain) |
 
